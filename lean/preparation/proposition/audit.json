@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the single summand has k = 0 and exponent zero, giving s_0 = 1. The natural index permits this initial term.",
+      "clause": "moments",
+      "conclusion": "The value of a331473Moment n is the exact integer moment used in every subsequent Hankel entry. The source names A331473 in the title of A331474.",
+      "definitions": "The archived A331473 formula is the signed sum with binomial upper argument 2*k+2 and lower argument k. Lean casts the binomial value to Int and uses the identical sign exponent n-k.",
+      "dependencies": "The target uses Mathlib finite sums, Int arithmetic and Nat.choose. The fixed dossier records the exact A331473 formula and the A331474 source title identifies its moment sequence.",
+      "hypotheses": "The finite sum depends solely on the natural index n. Each summand has k ≤ n, so natural subtraction n-k realizes the nonnegative exponent occurring in the source.",
+      "nonvacuity": "The sum is defined for every natural n and always contains k = 0. Integer powers with base −1 and the natural binomial coefficient give genuine integer values.",
+      "quantifiers": "The README defines a moment for every nonnegative integer n. Nat realizes that domain, and Finset.range (n + 1) includes precisely every k from zero through n.",
+      "scope_and_credit": "A331473 supplies the moment data used in Barry’s conjecture. The A331474 entry credits Paul Barry on January 17, 2020, and the formalization preserves the complete fixed sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the matrix has one row and one column with entry s_0 = 1, hence H_0 = 1, matching the first published A331474 coefficient.",
+      "clause": "hankel-determinants",
+      "conclusion": "The function a331474Hankel returns precisely H_n, the determinant of the (n+1)-by-(n+1) matrix with entries s_{i+j}.",
+      "definitions": "The matrix entry at row i and column j is a331473Moment (i.1 + j.1), where i.1 and j.1 are their natural values. Matrix.det gives its signed integer determinant.",
+      "dependencies": "Mathlib Matrix.det operates on this finite square matrix over Int. The literal definition is recorded in the dossier and identified by the source title and OFFSET.",
+      "hypotheses": "The source selects the literal Hankel transform of A331473 and starts at index zero. The natural parameters ensure that every entry uses a defined moment.",
+      "nonvacuity": "Every n produces a finite square matrix of positive size containing the prescribed integer moments. Determinants are defined even if a matrix is singular.",
+      "quantifiers": "The determinant is formed for every n : Nat. Both row and column parameters of type Fin (n + 1) range independently over 0 through n.",
+      "scope_and_credit": "This is the Hankel transform in the A331474 entry, indexed from zero. The source-specific bridge is an intermediate TrureTuring result supporting the same determinant sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is included, and the right-hand constant equals one, consistent with H_0. The identity also covers every coefficient beyond degree seven.",
+      "clause": "full-generating-function",
+      "conclusion": "The target is exactly the positive generating-function equality printed in the FORMULA field of A331474. The equality is between the full Hankel series and the specified rational expansion.",
+      "definitions": "The left series contains the literal determinant sequence. The right numerator has coefficients 1, 3, 16, −8, 36, −12, 1, −1 in degrees zero through seven. Its denominator is the square of 1+7x²+x⁴.",
+      "dependencies": "Mathlib PowerSeries.mk, PowerSeries.X and PowerSeries.invOfUnit express the generating function. The target is self-contained with Mathlib and the two explicit local definitions.",
+      "hypotheses": "The fixed expressions use integer formal power series at x=0. The denominator constant coefficient is one, so multiplication by its unit inverse is the indicated expansion.",
+      "nonvacuity": "Both sides are fixed formal power series formed from explicit data and operations in Int. The equality imposes a coefficient identity for each natural index.",
+      "quantifiers": "PowerSeries.mk a331474Hankel includes a coefficient for every index in Nat. Equality of the resulting power series requires equality of every coefficient, extending through all n ≥ 0.",
+      "scope_and_credit": "Barry’s A331474 FORMULA labels this full identity a conjecture. The archive registers the subsequent TrureTuring theorem a331474_hankel_generating_function as the complete resolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At constant degree the denominator and its inverse both have coefficient 1. There is no excluded index or division by a vanishing constant term.",
+      "clause": "formal-series-inverse",
+      "conclusion": "The product of the numerator and the denominator’s formal inverse represents exactly the expansion at zero of the rational generating function.",
+      "definitions": "PowerSeries.X is the indeterminate and PowerSeries.invOfUnit applied to the squared denominator with unit 1 expresses its inverse in the integer formal power series ring.",
+      "dependencies": "The target employs the Mathlib power series inverse for a prescribed constant unit. The denominator itself and its unit constant are explicit in the source formula.",
+      "hypotheses": "The polynomial 1+7x²+x⁴ has constant coefficient 1, and its square also has constant coefficient 1. This is the unit condition specified by the README.",
+      "nonvacuity": "The integer 1 is a unit, so the stated denominator has an actual formal inverse. All the displayed coefficients and operations belong to the prescribed coefficient ring.",
+      "quantifiers": "The expansion is interpreted as a single integer formal power series with coefficients for all nonnegative powers of x. No analytic variable or convergence condition is involved.",
+      "scope_and_credit": "The formal expansion gives a precise ring-theoretic interpretation of the ordinary G.f. in Barry’s OEIS conjecture. This encodes the original identity with no extra mathematical restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e127e2a0c0a55637ddabf420d86f1bba7dfd62ae0995a5d9f18eda5bdca64d35",
+  "repository": "lean4human/L4H-20261210-101507-BCF7-BarryA331474HankelGeneratingFunction",
+  "reviewer_operation": "site-review-0K30e0CM5JVapJlnxyqm7qzRK3IZvxTsONohodtgngg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire supplied OEIS A331474 entry was read, including its title, data, OFFSET, LINKS, sole FORMULA line, CROSSREFS, KEYWORD and AUTHOR. The conjectured rational expression is recorded at source.html line 232 and its determinant sequence is identified at lines 131 and 184. The dossier transcribes the A331473 moment formula explicitly. The frozen README and Target.lean jointly preserve the moment, determinant, expansion convention and complete equality with every coefficient from zero onward. The entry poses one conjecture and contains no other independent question.",
+  "source_digest": "0e6a3e14b0acd617c31df14d2ef165d750c15cf0928062f3b88e37a7bc677944",
+  "target_id": "proposition"
+}
