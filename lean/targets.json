@@ -24,6 +24,30 @@
           "value": "这个有理生成函数给出了 A331473 汉克尔行列式数列的初值和线性递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is zero, where the matrix size is one. The constant coefficient of the denominator is one, making the expansion well defined.",
+        "correspondence": {
+          "conclusion": "The one equality of integer formal power series expresses the same rational generating function for the complete determinant sequence.",
+          "correspondence": "The bilingual formulas agree with the frozen English README and both definitions and the equality are anchored verbatim in Target.lean. The numerator and denominator agree term by term with the original FORMULA.",
+          "definitions": "The README uses the alternating binomial moments from the dossier and their unshifted Hankel determinants. The Lean Nat-indexed Int functions directly implement those definitions.",
+          "hypotheses": "The integer formal power series expansion uses the indeterminate x and a denominator with constant coefficient one, as encoded by invOfUnit.",
+          "reviewer": "site-review-0K30e0CM5JVapJlnxyqm7qzRK3IZvxTsONohodtgngg",
+          "scope": "This review concerns the sole conjecture in the supplied A331474 entry. The full range is all nonnegative indices of the literal Hankel transform of A331473.",
+          "source_statement": "A331474 source.html lines 131, 184 and 232 name the Hankel transform of A331473, specify offset zero and conjecture the exact rational generating function."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both sequences locally. The source consists of the original A331474 entry and the exact A331473 formula transcribed in the archived dossier.",
+        "domains": "The indices are natural numbers including zero, moments and determinants have integer values, and the generating functions lie in the integer formal power series ring.",
+        "evidence": {
+          "audit_sha256": "7558a33dbdd5e2ee0ccd5e830a6c7f36410acb34fc33330827f3754add829787",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e127e2a0c0a55637ddabf420d86f1bba7dfd62ae0995a5d9f18eda5bdca64d35"
+        },
+        "nonvacuity": "The moment sum and determinant exist for each natural index and the denominator has a specified unit constant term. The identity consequently compares two fully defined series.",
+        "preparer": "site-publication-9cd3dd35d8f24463595aa621655ef232dddb57aa",
+        "reviewer": "site-review-0K30e0CM5JVapJlnxyqm7qzRK3IZvxTsONohodtgngg",
+        "source_sha256": "0e6a3e14b0acd617c31df14d2ef165d750c15cf0928062f3b88e37a7bc677944",
+        "target_digest": "917c3140045c5ea4352c83c99ff36d04fdd10bfaefaa146d1b37513d03950e21"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "9cd3dd35d8f24463595aa621655ef232dddb57aa",
         "sha256": "0e6a3e14b0acd617c31df14d2ef165d750c15cf0928062f3b88e37a7bc677944"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "917c3140045c5ea4352c83c99ff36d04fdd10bfaefaa146d1b37513d03950e21"
     }
   }
