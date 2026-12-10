@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101507-BCF7-BarryA331474HankelGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the A331473 moment $s_n$ and its Hankel determinant $H_n$ by\n\n$$s_n=\\sum_{k=0}^{n}(-1)^{n-k}\\binom{2k+2}{k},\\qquad H_n=\\det\\bigl((s_{i+j})_{0\\le i,j\\le n}\\bigr).$$\n\nProve the following identity of ordinary generating functions.\n\n$$\\sum_{n=0}^{\\infty}H_n x^n=\\frac{1+3x+16x^2-8x^3+36x^4-12x^5+x^6-x^7}{(1+7x^2+x^4)^2}.$$",
+          "title": "Paul Barry's OEIS A331474 conjecture on the Hankel generating function",
+          "value": "The rational formula gives the initial values and a linear recurrence for the Hankel determinants of A331473."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义 A331473 的矩 $s_n$ 及其汉克尔行列式 $H_n$。\n\n$$s_n=\\sum_{k=0}^{n}(-1)^{n-k}\\binom{2k+2}{k},\\qquad H_n=\\det\\bigl((s_{i+j})_{0\\le i,j\\le n}\\bigr).$$\n\n证明下列普通生成函数恒等式。\n\n$$\\sum_{n=0}^{\\infty}H_n x^n=\\frac{1+3x+16x^2-8x^3+36x^4-12x^5+x^6-x^7}{(1+7x^2+x^4)^2}.$$",
+          "title": "保罗·巴里关于 OEIS A331474 汉克尔变换生成函数的猜想",
+          "value": "这个有理生成函数给出了 A331473 汉克尔行列式数列的初值和线性递推关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "A331474, FORMULA, the sole G.f. conjecture. The sequence title identifies the Hankel transform of A331473, and the first entry of OFFSET is 0.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the generating-function identity in OEIS A331474 on 17 January 2020. The cited fixed TrureTuring declaration proves the identity for the full sequence of Hankel determinants of A331473.",
+        "revision": "9cd3dd35d8f24463595aa621655ef232dddb57aa",
+        "sha256": "0e6a3e14b0acd617c31df14d2ef165d750c15cf0928062f3b88e37a7bc677944"
+      },
+      "state": "preparing",
+      "target_digest": "917c3140045c5ea4352c83c99ff36d04fdd10bfaefaa146d1b37513d03950e21"
+    }
+  }
 }
